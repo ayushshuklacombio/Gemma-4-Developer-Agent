@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Google Gemma 4 Developer Agent: Single-Agent vs. Multi-Agent SWE-bench Architectures and AST Parallel-Edit Verification"
+message: "If you use this codebase, experiment ledger, or analysis, please cite this repository."
+type: software
+authors:
+  - family-names: Shukla
+    given-names: Ayush
+    email: ayushshuklaivyleague@gmail.com
+    orcid: "https://orcid.org/0009-0003-8207-4226"
+repository-code: "https://github.com/ayushshuklacombio/Gemma-4-Developer-Agent"
+url: "https://github.com/ayushshuklacombio/Gemma-4-Developer-Agent"
+license: MIT
+date-released: "2026-12-30"
+keywords:
+  - swe-bench
+  - llm-agents
+  - google-adk
+  - gemma-4
+  - ast-analysis
+  - kaggle
