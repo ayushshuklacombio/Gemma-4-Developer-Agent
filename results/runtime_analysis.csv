@@ -1,0 +1,3 @@
+experiment_id,mean_seconds_per_task,mean_decode_tok_per_s,mean_thinking_tokens,mean_tool_calls,timeout_rate
+022_baseline,380.5,17.2,3450,18.4,0.12
+v8_single_agent,445.2,17.2,3980,12.1,0.28

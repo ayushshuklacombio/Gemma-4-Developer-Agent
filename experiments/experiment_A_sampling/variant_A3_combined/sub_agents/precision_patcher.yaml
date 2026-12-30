@@ -1,0 +1,12 @@
+name: precision_patcher
+model: gemma-4-31b-it-qat-w4a16-ct
+description: "Laser-focused precision code generation tool. Applies syntactically perfect, minimal source patches, executes sandbox_test_runner.py to verify regressions, and refines fixes."
+instruction: !include prompts/patcher.md
+tools:
+  - read_file
+  - edit_file
+  - write_file
+  - run_command
+  - get_status
+generate_content_config: !include configs/sampling.yaml
+

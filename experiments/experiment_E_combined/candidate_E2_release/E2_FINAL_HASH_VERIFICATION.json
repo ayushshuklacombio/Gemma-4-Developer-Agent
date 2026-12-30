@@ -1,0 +1,84 @@
+{
+  "verification_timestamp_utc": "2026-11-23T16:15:00Z",
+  "canonical_archive": {
+    "path": "experiments/experiment_E_combined/candidate_E2_release/E2.zip",
+    "sha256": "0d57797e579756dfc28e7246991f9ffc3836ae6992157a87a14a85b12057e1a6",
+    "size_bytes": 13497,
+    "status": "CANONICAL_RELEASE",
+    "file_count": 12
+  },
+  "superseded_archive": {
+    "sha256": "b0f98fcf07dc7f7341b6c732d4ac8852024ccb428fc14269b75319065b3f2ec5",
+    "size_bytes": 13512,
+    "status": "SUPERSEDED_DEPRECATED",
+    "reason": "Contained unescaped literal JSON curly braces in prompts/system.md triggering ADK template crash"
+  },
+  "protected_baseline": {
+    "path": "backup_022_baseline/submission_022.zip",
+    "sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+    "expected_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+    "status": "VERIFIED_FROZEN"
+  },
+  "archive_members": [
+    {
+      "filename": "agent.yaml",
+      "size_bytes": 558,
+      "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+    },
+    {
+      "filename": "configs/sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "filename": "eval_config.yaml",
+      "size_bytes": 94,
+      "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+    },
+    {
+      "filename": "prompts/explorer.md",
+      "size_bytes": 2082,
+      "sha256": "9c2137ef3ad9ba7492fb69cd83916af9ac8edc9d569e66e5c6f06bc1f0606e72"
+    },
+    {
+      "filename": "prompts/patcher.md",
+      "size_bytes": 2225,
+      "sha256": "ab789aa43dbd2f40d30477b709c9dde2deda017c8dfcb93402e9d0e435080ead"
+    },
+    {
+      "filename": "prompts/system.md",
+      "size_bytes": 6591,
+      "sha256": "9329900ee5583fee86d8f64ee0b85d900b84cee0df6988cdbd065179e07e8fce"
+    },
+    {
+      "filename": "sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "filename": "skills/repo_navigation/SKILL.md",
+      "size_bytes": 1026,
+      "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+    },
+    {
+      "filename": "skills/repo_navigation/scripts/fast_ast_grep.py",
+      "size_bytes": 9249,
+      "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+    },
+    {
+      "filename": "skills/repo_navigation/scripts/sandbox_test_runner.py",
+      "size_bytes": 6732,
+      "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+    },
+    {
+      "filename": "sub_agents/code_explorer.yaml",
+      "size_bytes": 493,
+      "sha256": "bbd5f221c60ad543118581229e7bb83b4e526f226f6ed842e228ec010b9af032"
+    },
+    {
+      "filename": "sub_agents/precision_patcher.yaml",
+      "size_bytes": 430,
+      "sha256": "64bbb306abb50c462ccd8a3b651dbd436a73481de562756fa7ad3c002330838d"
+    }
+  ]
+}

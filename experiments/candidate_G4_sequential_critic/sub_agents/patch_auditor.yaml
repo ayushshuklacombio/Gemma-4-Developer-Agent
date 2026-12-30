@@ -1,0 +1,13 @@
+name: patch_auditor
+model: gemma-4-31b-it-qat-w4a16-ct
+description: "Stage 2 deterministic critic and submitter: audits git diff against issue contract, fixes missed parallel files/edge cases, and calls submit_patch."
+instruction: !include prompts/auditor.md
+include_contents: none
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+generate_content_config: !include configs/sampling_auditor.yaml

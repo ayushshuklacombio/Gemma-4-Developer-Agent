@@ -1,0 +1,157 @@
+{
+  "experiment_id": "experiment_F_evaluation_plan",
+  "title": "Controlled Diagnostic Pilot Paired Evaluation: Baseline (0.22) vs. Candidate E1",
+  "status": "LOCKED_AWAITING_HUMAN_REVIEW",
+  "timestamp": "2026-11-20T11:15:00+05:30",
+  "candidate_verification": {
+    "baseline": {
+      "name": "backup_022_baseline/submission_022.zip",
+      "expected_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+      "verified_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+      "size_bytes": 12838,
+      "status": "100% FROZEN & UNTOUCHED",
+      "effective_sampling_config": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_budget": 4096,
+        "include_thoughts": true
+      }
+    },
+    "candidate_E1": {
+      "name": "experiments/experiment_E_combined/E1.zip",
+      "expected_sha256": "5ba11502e625059b702c685565e4adc90ee77f9e98e3ed12adb5875ae3d38ad8",
+      "verified_sha256": "5ba11502e625059b702c685565e4adc90ee77f9e98e3ed12adb5875ae3d38ad8",
+      "size_bytes": 12862,
+      "status": "PACKAGED & VALIDATED",
+      "effective_sampling_config": {
+        "temperature": 0.0,
+        "top_p": 0.95,
+        "top_k": 64,
+        "max_output_tokens": 8192,
+        "thinking_budget": 1024
+      }
+    },
+    "candidate_D4": {
+      "name": "experiments/experiment_D_specialization/D4.zip",
+      "expected_sha256": "e2e9aab673f8a0ac1e2658028da4ec5eb3f1b8fef3dd59dd0478727b9470aa9f",
+      "verified_sha256": "e2e9aab673f8a0ac1e2658028da4ec5eb3f1b8fef3dd59dd0478727b9470aa9f",
+      "size_bytes": 12247,
+      "status": "PRESERVED"
+    }
+  },
+  "task_classification_resolution": {
+    "manifest_file": "results/task_classification_manifest_129.json",
+    "discrepancy_explanation": "The 93/129 (72.1%) figure defined symptom-only as the absence of structural locators (.py file, traceback, def/class signature), while the 12/129 (9.3%) figure strictly required zero code-like regex tokens (zero backticks, zero snake_case, zero CamelCase). Both are valid but measure different properties.",
+    "mutually_exclusive_population_partition": {
+      "NEW_FILE": {
+        "count": 11,
+        "pct": 8.53,
+        "definition": "Gold reference patch creates brand new source files"
+      },
+      "EXPLICIT_LOCATED": {
+        "count": 34,
+        "pct": 26.36,
+        "definition": "Modifies existing files; issue text contains .py filename, traceback, or def/class signature"
+      },
+      "SYMPTOM_BEHAVIORAL": {
+        "count": 84,
+        "pct": 65.12,
+        "definition": "Modifies existing files; issue text provides only symptom/behavioral description"
+      },
+      "total": 129
+    }
+  },
+  "sampling_methodology_audit": {
+    "selection_type": "Purposive / Targeted Diagnostic Selection (supplemented by sequential slicing)",
+    "is_probability_sample": false,
+    "seed_used": null,
+    "task_subset_file": "research/experiment_F_task_subset_25.jsonl",
+    "task_subset_sha256": "0c5bab3417605c026cfaa745ec66b322cf61e7961f767c98fb6744d663d14077",
+    "size_bytes": 742437,
+    "task_count": 25,
+    "inclusion_probabilities": "Non-uniform / unequal across tasks. Tasks were not selected via formal probability sampling.",
+    "estimation_characterization": "Diagnostic Projection / Post-Stratified Diagnostic Index. NOT an unbiased design-based population estimator.",
+    "sample_repository_distribution": {
+      "fastapi/fastapi": {"count": 13, "sample_pct": 52.0, "population_pct": 51.94},
+      "Textualize/rich": {"count": 9, "sample_pct": 36.0, "population_pct": 37.21},
+      "psf/requests": {"count": 3, "sample_pct": 12.0, "population_pct": 10.08}
+    },
+    "sample_category_distribution": {
+      "NEW_FILE": {"count": 5, "sample_pct": 20.0, "population_pct": 8.53, "enrichment": 2.34},
+      "EXPLICIT_LOCATED": {"count": 3, "sample_pct": 12.0, "population_pct": 26.36, "enrichment": 0.46},
+      "SYMPTOM_BEHAVIORAL": {"count": 17, "sample_pct": 68.0, "population_pct": 65.12, "enrichment": 1.04}
+    },
+    "post_stratified_weights": {
+      "w_new": 0.085271,
+      "w_explicit": 0.263566,
+      "w_symptom": 0.651163
+    },
+    "proposed_future_experiment": "Experiment G: Probability-based stratified random sample (e.g. seed=42) for unbiased population estimation"
+  },
+  "statistical_framework": {
+    "trial_type": "Exploratory Diagnostic Pilot Screen (N=25)",
+    "power_classification": "Severely underpowered for small-to-moderate improvements. Powered only to detect large effect sizes (Delta >= 20%) or clean sweeps.",
+    "paired_contingency_table": "2x2 table: [[n11_concordant_pass, n10_baseline_win], [n01_e1_win, n00_concordant_fail]]",
+    "discordant_metrics": "b = n10 (Baseline Win), c = n01 (E1 Win)",
+    "hypothesis_testing": "Exact Two-Sided Binomial Test on Discordant Pairs (Exact McNemar Test)",
+    "mcnemar_significance_rule": "Achieving p < 0.05 strictly requires D >= 6 with decisive splits (6-0: p=0.03125, 7-0: p=0.01562, 8-1: p=0.03906). A 4-0 split yields p = 0.12500 (non-significant).",
+    "prospective_power_at_N25": {
+      "delta_plus_004_1_task": "0.6%",
+      "delta_plus_008_2_tasks": "3.3%",
+      "delta_plus_012_3_tasks": "9.6%",
+      "delta_plus_016_4_tasks": "19.6%",
+      "delta_plus_020_5_tasks": "32.0%",
+      "clean_sweep_6_tasks": "57.7%"
+    },
+    "interval_estimation": {
+      "method": "Newcombe's Method 10 for Paired Binomial Proportions",
+      "reference": "Newcombe, R. G. (1998). Improved Confidence Intervals for the Difference Between Binomial Proportions Based on Paired Data. Statistics in Medicine 17:2635-2650.",
+      "coverage_label": "Nominal 95% Confidence Interval (exact coverage not claimed)",
+      "implementation_file": "research/compute_statistical_power.py"
+    }
+  },
+  "compute_and_quota_accounting": {
+    "target_hardware": "4x NVIDIA L4 GPUs (96 GB Total VRAM)",
+    "serving_engine": "vLLM 0.6.x (OpenAI-compatible server on 127.0.0.1:8000/v1 with TP=4)",
+    "base_model": "gemma-4-31b-it-qat-w4a16-ct",
+    "billing_rule_status": "UNKNOWN / UNCONFIRMED. Official Kaggle documentation does not confirm whether multi-GPU sessions deduct session wall-clock hours or device-hours.",
+    "tier_1_pilot_runtime": {
+      "tasks_per_candidate": 25,
+      "total_task_runs": 50,
+      "average_minutes_per_task": 2.5,
+      "wall_clock_hours_per_candidate": 1.04,
+      "total_wall_clock_hours": 2.08,
+      "lower_bound_deduction_hours": 2.08,
+      "lower_bound_quota_pct": 6.9,
+      "upper_bound_deduction_gpu_hours": 8.33,
+      "upper_bound_quota_pct": 27.8,
+      "weekly_quota_limit_gpu_hours": 30.0,
+      "quota_headroom_remaining": "Between 21.67 and 27.92 hours remaining out of 30.0 hours limit. Both bounds SAFE."
+    },
+    "full_benchmark_projection": {
+      "tasks_per_candidate": 129,
+      "total_task_runs": 258,
+      "total_wall_clock_hours": 10.75,
+      "upper_bound_gpu_hours": 43.0,
+      "quota_risk": "EXCEEDS 30 GPU-HOUR WEEKLY QUOTA UNDER 4X MULTIPLIER (143.3% of limit)"
+    }
+  },
+  "evaluation_tracks": {
+    "track_1": {
+      "name": "Packaged System Evaluation (Native CLI Execution)",
+      "description": "Evaluates submission_022.zip vs E1.zip as packaged, using the official competition swegemma harness.",
+      "sampling_equivalence": "Differs (temp=0.2, budget=4096 vs temp=0.0, budget=1024). Measures complete submitted system performance, NOT an architecture-only comparison."
+    },
+    "track_2": {
+      "name": "Controlled Architecture Isolation (In-Memory Driver Override)",
+      "description": "Evaluates both candidates with identical sampling parameters (temp=0.0, budget=1024) via an in-memory monkeypatch in the custom evaluation harness driver.",
+      "sampling_equivalence": "Identical. Isolates pure multi-agent architecture and prompting differences without modifying archives on disk."
+    }
+  },
+  "governance_and_status": {
+    "current_status": "LOCKED - Awaiting Human Review",
+    "zero_gpu_launched": true,
+    "kaggle_submission": "STRICTLY FORBIDDEN (ZERO SUBMISSIONS)"
+  }
+}

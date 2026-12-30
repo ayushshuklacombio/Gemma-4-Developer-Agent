@@ -1,0 +1,19 @@
+{
+  "zip_path": "submission.zip",
+  "zip_size_bytes": 12838,
+  "sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+  "model": "gemma-4-31b-it-qat-w4a16-ct",
+  "tools": [
+    "run_command",
+    "read_file",
+    "edit_file",
+    "write_file",
+    "get_status",
+    "submit_patch"
+  ],
+  "max_time_minutes": 8,
+  "max_tool_calls": 28,
+  "max_turns": 80,
+  "command_timeout_seconds": 240,
+  "status": "VALIDATED"
+}

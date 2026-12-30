@@ -1,0 +1,86 @@
+{
+  "manifest_version": "1.0",
+  "candidate_id": "candidate_E3_grandmaster_hybrid",
+  "release_status": "READY_FOR_CONTROLLED_DISPATCH",
+  "timestamp_utc": "2026-11-24T04:08:54.360486+00:00",
+  "parent_baseline": {
+    "archive": "backup_022_baseline/submission_022.zip",
+    "sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+    "verification_status": "VERIFIED_FROZEN"
+  },
+  "archive_metadata": {
+    "archive_filename": "E3.zip",
+    "file_size_bytes": 15044,
+    "sha256": "2205a398ae50eaacd650be9f152b6763fd124136e48e5278bdffba3025468f3c",
+    "file_count": 12,
+    "compression": "zipfile.ZIP_DEFLATED (level 9)"
+  },
+  "enhancements_over_E2": [
+    "Parallel Implementation Invariant: Enforces symmetric fixes across sync/async, Client/AsyncClient, and __all__ exports",
+    "LocBench Fast IDF Ranker: In-memory TF-IDF script for ambiguous / zero-hit repo symbol queries",
+    "Aggressive Bounded Rescue Protocol: Guaranteed compile & submit at <90s or >24 tool calls to prevent timeouts",
+    "Zero Curly Braces: 100% immune to ADK session template crash"
+  ],
+  "members": [
+    {
+      "path": "agent.yaml",
+      "size_bytes": 558,
+      "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+    },
+    {
+      "path": "configs/sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "path": "eval_config.yaml",
+      "size_bytes": 94,
+      "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+    },
+    {
+      "path": "prompts/explorer.md",
+      "size_bytes": 2869,
+      "sha256": "322582741ab11c59f03b60ccb4c7383f6d797bb92ea0bfa1e2f76cc0c67f5e5f"
+    },
+    {
+      "path": "prompts/patcher.md",
+      "size_bytes": 2709,
+      "sha256": "630a67a31ab9f1bc271bb26c7fbd33e2a297b5bb79d7cd729565520a85b9b9bf"
+    },
+    {
+      "path": "prompts/system.md",
+      "size_bytes": 8244,
+      "sha256": "11375a123ba83dc3283bff1472accf7871be9560547edf1565887917f7e39846"
+    },
+    {
+      "path": "sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "path": "skills/repo_navigation/SKILL.md",
+      "size_bytes": 1026,
+      "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+    },
+    {
+      "path": "skills/repo_navigation/scripts/fast_ast_grep.py",
+      "size_bytes": 9249,
+      "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+    },
+    {
+      "path": "skills/repo_navigation/scripts/sandbox_test_runner.py",
+      "size_bytes": 6732,
+      "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+    },
+    {
+      "path": "sub_agents/code_explorer.yaml",
+      "size_bytes": 493,
+      "sha256": "bbd5f221c60ad543118581229e7bb83b4e526f226f6ed842e228ec010b9af032"
+    },
+    {
+      "path": "sub_agents/precision_patcher.yaml",
+      "size_bytes": 430,
+      "sha256": "64bbb306abb50c462ccd8a3b651dbd436a73481de562756fa7ad3c002330838d"
+    }
+  ]
+}

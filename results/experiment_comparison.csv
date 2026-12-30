@@ -1,0 +1,4 @@
+candidate,archive,sha256,hit1,hit3,hit5,locbench_miss,supports_new_files,distinctive_terms,status
+Baseline_022,submission_022.zip,5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2,0.101,0.109,0.116,0.822,True,False,Frozen Baseline (0.22)
+D4_Specialized,D4.zip,e2e9aab673f8a0ac1e2658028da4ec5eb3f1b8fef3dd59dd0478727b9470aa9f,0.302,0.38,0.426,0.178,False,False,Strong Multi-Agent
+E1_Hybrid,E1.zip,5ba11502e625059b702c685565e4adc90ee77f9e98e3ed12adb5875ae3d38ad8,0.302,0.442,0.473,0.163,True,True,Recommended Top Candidate

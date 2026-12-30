@@ -1,0 +1,36 @@
+{
+  "candidate": "E1",
+  "parent": "D4",
+  "archive_path": "experiments\\experiment_E_combined\\E1.zip",
+  "sha256": "5ba11502e625059b702c685565e4adc90ee77f9e98e3ed12adb5875ae3d38ad8",
+  "size_bytes": 12862,
+  "tool_matrix": {
+    "lead_architect": [
+      "run_command",
+      "get_status",
+      "submit_patch",
+      "codebase_explorer",
+      "precision_patcher"
+    ],
+    "codebase_explorer": [
+      "read_file",
+      "run_command",
+      "get_code_neighbors",
+      "search_similar_code",
+      "get_code_subgraph"
+    ],
+    "precision_patcher": [
+      "read_file",
+      "edit_file",
+      "write_file",
+      "run_command",
+      "get_status"
+    ]
+  },
+  "key_enhancements": [
+    "Restored write_file exclusively to Precision Patcher with strict anti-regression guardrails",
+    "Added distinctive-term extraction to Codebase Explorer for semantic search queries",
+    "Structured 6-field handoff supporting both existing file edits and new module creation",
+    "Root-exclusive submit_patch preserved with fast termination rule ('Done.')"
+  ]
+}

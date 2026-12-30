@@ -1,0 +1,164 @@
+{
+  "experiment": "Experiment A \u2014 Sampling Variable Isolation",
+  "date": "2026-11-17",
+  "parent_architecture": "backup_022_baseline/submission_src_022",
+  "parent_baseline_zip_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+  "variants": {
+    "A1": {
+      "directory": "experiments\\experiment_A_sampling\\variant_A1_thinking1024",
+      "archive": "experiments\\experiment_A_sampling\\A1.zip",
+      "archive_sha256": "d3b98fd5db5d8b62ca61d0964cd46fb076defa2ae99a2c1f41b129185883f785",
+      "archive_size": 12843,
+      "files": {
+        "agent.yaml": {
+          "size": 558,
+          "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+        },
+        "configs\\sampling.yaml": {
+          "size": 119,
+          "sha256": "557354a565b58fd49ee734bb5b56e6f7cd4a58e48b8adf935579e644c62998c7"
+        },
+        "eval_config.yaml": {
+          "size": 94,
+          "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+        },
+        "prompts\\explorer.md": {
+          "size": 2178,
+          "sha256": "d7356e0ad64d5c8a0e70a0560c17db68886510b889b33e35c89ec39d20af3ca2"
+        },
+        "prompts\\patcher.md": {
+          "size": 2768,
+          "sha256": "71135c8e32d4f6150319979a1cffccbf5154746ad1cccf91a8372479094976be"
+        },
+        "prompts\\system.md": {
+          "size": 4686,
+          "sha256": "1feb47985f5957abf5ff6f8a741dde20313740a9fb4d678880920776d5682de6"
+        },
+        "skills\\repo_navigation\\scripts\\fast_ast_grep.py": {
+          "size": 9249,
+          "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+        },
+        "skills\\repo_navigation\\scripts\\sandbox_test_runner.py": {
+          "size": 6732,
+          "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+        },
+        "skills\\repo_navigation\\SKILL.md": {
+          "size": 1026,
+          "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+        },
+        "sub_agents\\code_explorer.yaml": {
+          "size": 503,
+          "sha256": "87b83c1364cc5ec1b4baf3f5f7ffd5d2d0c06e5bbfafac62da58403a0cf1fa85"
+        },
+        "sub_agents\\precision_patcher.yaml": {
+          "size": 428,
+          "sha256": "6d570110d7d1adb8129ee305b8a97dd4d5da87d0b5b7a3a19b18053252e56169"
+        }
+      }
+    },
+    "A2": {
+      "directory": "experiments\\experiment_A_sampling\\variant_A2_temp0",
+      "archive": "experiments\\experiment_A_sampling\\A2.zip",
+      "archive_sha256": "734f960a310b60d4cd01408cba7e323e788f98cc6a4bdbe2a81439ef708291c2",
+      "archive_size": 12844,
+      "files": {
+        "agent.yaml": {
+          "size": 558,
+          "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+        },
+        "configs\\sampling.yaml": {
+          "size": 119,
+          "sha256": "ad0efa7e8a10afa00cd037d3e808eac4bfea3b8eb5d185a4a88081d6b4d69ba9"
+        },
+        "eval_config.yaml": {
+          "size": 94,
+          "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+        },
+        "prompts\\explorer.md": {
+          "size": 2178,
+          "sha256": "d7356e0ad64d5c8a0e70a0560c17db68886510b889b33e35c89ec39d20af3ca2"
+        },
+        "prompts\\patcher.md": {
+          "size": 2768,
+          "sha256": "71135c8e32d4f6150319979a1cffccbf5154746ad1cccf91a8372479094976be"
+        },
+        "prompts\\system.md": {
+          "size": 4686,
+          "sha256": "1feb47985f5957abf5ff6f8a741dde20313740a9fb4d678880920776d5682de6"
+        },
+        "skills\\repo_navigation\\scripts\\fast_ast_grep.py": {
+          "size": 9249,
+          "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+        },
+        "skills\\repo_navigation\\scripts\\sandbox_test_runner.py": {
+          "size": 6732,
+          "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+        },
+        "skills\\repo_navigation\\SKILL.md": {
+          "size": 1026,
+          "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+        },
+        "sub_agents\\code_explorer.yaml": {
+          "size": 503,
+          "sha256": "87b83c1364cc5ec1b4baf3f5f7ffd5d2d0c06e5bbfafac62da58403a0cf1fa85"
+        },
+        "sub_agents\\precision_patcher.yaml": {
+          "size": 428,
+          "sha256": "6d570110d7d1adb8129ee305b8a97dd4d5da87d0b5b7a3a19b18053252e56169"
+        }
+      }
+    },
+    "A3": {
+      "directory": "experiments\\experiment_A_sampling\\variant_A3_combined",
+      "archive": "experiments\\experiment_A_sampling\\A3.zip",
+      "archive_sha256": "812d5fa907fcfda3d0022eaa1a6c136c2bec60820a91ba935052178bd58f513a",
+      "archive_size": 12844,
+      "files": {
+        "agent.yaml": {
+          "size": 558,
+          "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+        },
+        "configs\\sampling.yaml": {
+          "size": 119,
+          "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+        },
+        "eval_config.yaml": {
+          "size": 94,
+          "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+        },
+        "prompts\\explorer.md": {
+          "size": 2178,
+          "sha256": "d7356e0ad64d5c8a0e70a0560c17db68886510b889b33e35c89ec39d20af3ca2"
+        },
+        "prompts\\patcher.md": {
+          "size": 2768,
+          "sha256": "71135c8e32d4f6150319979a1cffccbf5154746ad1cccf91a8372479094976be"
+        },
+        "prompts\\system.md": {
+          "size": 4686,
+          "sha256": "1feb47985f5957abf5ff6f8a741dde20313740a9fb4d678880920776d5682de6"
+        },
+        "skills\\repo_navigation\\scripts\\fast_ast_grep.py": {
+          "size": 9249,
+          "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+        },
+        "skills\\repo_navigation\\scripts\\sandbox_test_runner.py": {
+          "size": 6732,
+          "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+        },
+        "skills\\repo_navigation\\SKILL.md": {
+          "size": 1026,
+          "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+        },
+        "sub_agents\\code_explorer.yaml": {
+          "size": 503,
+          "sha256": "87b83c1364cc5ec1b4baf3f5f7ffd5d2d0c06e5bbfafac62da58403a0cf1fa85"
+        },
+        "sub_agents\\precision_patcher.yaml": {
+          "size": 428,
+          "sha256": "6d570110d7d1adb8129ee305b8a97dd4d5da87d0b5b7a3a19b18053252e56169"
+        }
+      }
+    }
+  }
+}

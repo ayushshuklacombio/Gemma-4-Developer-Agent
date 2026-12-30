@@ -1,0 +1,17 @@
+{
+  "id": "ayushivy/rogii-v7",
+  "title": "ROGII V7",
+  "code_file": "gemma_4_developer_agent_submission.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "kernel_sources": []
+}
+

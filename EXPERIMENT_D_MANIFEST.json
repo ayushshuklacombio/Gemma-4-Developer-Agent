@@ -1,0 +1,78 @@
+{
+  "experiment_id": "experiment_D_specialization",
+  "parent_architecture": "variant_C3_combined (3-tier hierarchical: lead_planner_architect, codebase_explorer, precision_patcher, selective graph routing, precision patching)",
+  "parent_sha256": "e1552b691e99bb45aa9513cfec673ea6a307e03e591ad151473321eb0fb88977",
+  "baseline_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+  "timestamp": "2026-11-17T22:58:00+05:30",
+  "status": "VALIDATED",
+  "variants": {
+    "D1": {
+      "name": "variant_D1_no_dup_explore",
+      "description": "Reduces duplicated exploration by stripping direct graph tools from Root Architect and enforcing 100% delegation to codebase_explorer, incorporating Semantic-First routing",
+      "archive_path": "experiments/experiment_D_specialization/D1.zip",
+      "archive_bytes": 13663,
+      "sha256": "e628fa3d44dc7c2c94d6414139d5a113f651aa7eecdcba9d61766be4538908b4",
+      "changes": [
+        "agent.yaml: Removed get_code_neighbors, search_similar_code, get_code_subgraph from Root tool list",
+        "prompts/system.md: Phase 2 strictly mandates 100% delegation to codebase_explorer without preliminary root greps",
+        "prompts/explorer.md: Added Semantic-First routing rule for symptom-only queries"
+      ]
+    },
+    "D2": {
+      "name": "variant_D2_structured_handoff",
+      "description": "Introduces structured concise Explorer-to-Patcher handoff schema (max 1200 chars) and Turn-1 Patcher edit execution",
+      "archive_path": "experiments/experiment_D_specialization/D2.zip",
+      "archive_bytes": 11842,
+      "sha256": "fcf153076ce413fc1c402e1761e277320fb86b2ae70a737a65194aac62158651",
+      "changes": [
+        "prompts/explorer.md: Replaced narrative summary with mandatory 6-field structured handoff schema capped at 1,200 chars",
+        "prompts/patcher.md: Directs Patcher to execute edit_file on Turn 1 without preliminary file re-reading",
+        "prompts/system.md: Aligned Phase 4 to forward structured handoff payload directly to Patcher"
+      ]
+    },
+    "D3": {
+      "name": "variant_D3_selective_tools",
+      "description": "Enforces strict separation of powers and selective tool permissions across all 3 agent tiers",
+      "archive_path": "experiments/experiment_D_specialization/D3.zip",
+      "archive_bytes": 13041,
+      "sha256": "a3e695a834ee87be1152dcf79c19402d8015c2ca578b339fb215a76e7c86cf4d",
+      "changes": [
+        "agent.yaml: Root stripped of read_file, edit_file, write_file, and direct graph tools; retains only run_command, get_status, submit_patch, and sub-agents",
+        "sub_agents/precision_patcher.yaml: Stripped write_file to prevent accidental untracked file creation",
+        "prompts/system.md: Aligned instructions with coordinator-only root role"
+      ]
+    },
+    "D4": {
+      "name": "variant_D4_combined",
+      "description": "Combined Candidate synthesizing D1 (No Dup Explore), D2 (Structured Handoff), D3 (Selective Tools), and Semantic-First Routing upon parent C3",
+      "archive_path": "experiments/experiment_D_specialization/D4.zip",
+      "archive_bytes": 12247,
+      "sha256": "e2e9aab673f8a0ac1e2658028da4ec5eb3f1b8fef3dd59dd0478727b9470aa9f",
+      "changes": [
+        "agent.yaml: Pure coordinator root toolset (5 tools vs 11 in C3)",
+        "sub_agents/precision_patcher.yaml: Surgical patcher toolset (4 tools vs 5 in C3)",
+        "prompts/explorer.md: Semantic-First routing + 6-field structured handoff (<=1200 chars)",
+        "prompts/patcher.md: Turn-1 surgical edit execution + py_compile syntax verification",
+        "prompts/system.md: Streamlined 5-phase execution trajectory with fast Done. exit"
+      ]
+    }
+  },
+  "benchmarks": {
+    "tool_bindings_c3": 21,
+    "tool_bindings_d4": 14,
+    "tool_bindings_reduction_pct": 33.3,
+    "tool_definition_tokens_saved_per_turn": 175,
+    "semantic_first_calls_c1": 222,
+    "semantic_first_calls_d4": 129,
+    "semantic_first_calls_saved": 93,
+    "semantic_first_latency_saved_sec": 1116.0,
+    "trajectory_tool_calls_c3": 11,
+    "trajectory_tool_calls_d4": 6,
+    "trajectory_calls_slashed_pct": 45.5,
+    "context_tokens_c3": 9850,
+    "context_tokens_d4": 2350,
+    "context_tokens_reduction_pct": 76.1,
+    "structured_handoff_max_chars": 1200,
+    "structured_handoff_sample_chars": 480
+  }
+}

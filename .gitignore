@@ -1,0 +1,38 @@
+# Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.db
+.env
+kaggle.json
+
+# Binary archives & weights
+*.zip
+*.safetensors
+adapter_config.json
+
+# Competition datasets & large raw catalogs
+tasks.jsonl
+competition_files_catalog.txt
+baseline_predictions.csv
+
+# Downloaded third-party reference kernels & summaries
+temp_*/
+reference_kernels/
+backup_022_baseline/
+dmitrii_summary.md
+lynn_summary.md
+sam_summary.md
+navya_code.py
+
+# Duplicate staging / extracted build outputs
+experiments/experiments/
+experiments/experiment_E_combined/candidate_E2_integration_test/extracted_archive/
+experiments/experiment_E_combined/candidate_E2_release/staging/
+experiments/experiment_E_combined/candidate_E3_release/staging/
+
+# Unrelated workspace files
+GITHUB_PORTFOLIO_AUDIT.md
+CLAIMS_AND_EVIDENCE_MATRIX.md
+paper/

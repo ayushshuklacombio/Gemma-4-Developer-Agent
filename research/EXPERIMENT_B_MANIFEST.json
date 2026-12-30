@@ -1,0 +1,42 @@
+{
+  "experiment": "Experiment B \u2014 Tool Budget & Prompt Termination Isolation",
+  "date": "2026-11-17",
+  "parent_architecture": "experiments\\experiment_A_sampling\\variant_A3_combined",
+  "variants": {
+    "B1": {
+      "directory": "experiments\\experiment_B_prompt\\variant_B1_toolcalls40",
+      "archive": "experiments\\experiment_B_prompt\\B1.zip",
+      "archive_sha256": "9aaf838a9ba8a2f1108f3fe1677abaee33bfaea21ebb3c92c5d7452c1a372b75",
+      "archive_size": 12843,
+      "diff_files": [
+        "eval_config.yaml",
+        "prompts\\system.md"
+      ],
+      "max_tool_calls": 40,
+      "termination": "standard_summary"
+    },
+    "B2": {
+      "directory": "experiments\\experiment_B_prompt\\variant_B2_fast_exit",
+      "archive": "experiments\\experiment_B_prompt\\B2.zip",
+      "archive_sha256": "a56c6790413b945c86918d2217fa4057109ee3baf61bc432c3849764b8dd27be",
+      "archive_size": 12898,
+      "diff_files": [
+        "prompts\\system.md"
+      ],
+      "max_tool_calls": 28,
+      "termination": "fast_Done"
+    },
+    "B3": {
+      "directory": "experiments\\experiment_B_prompt\\variant_B3_combined",
+      "archive": "experiments\\experiment_B_prompt\\B3.zip",
+      "archive_sha256": "73cbfb383a99d5b42029ea512ab793ac86ac3a826361ec976ac091f2514df1f1",
+      "archive_size": 12897,
+      "diff_files": [
+        "eval_config.yaml",
+        "prompts\\system.md"
+      ],
+      "max_tool_calls": 40,
+      "termination": "fast_Done"
+    }
+  }
+}

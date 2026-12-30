@@ -1,0 +1,70 @@
+{
+  "experiment_id": "experiment_C_graph",
+  "parent_architecture": "0.22_baseline (3-tier hierarchical: lead_planner_architect, codebase_explorer, precision_patcher, 9 tools, skills/repo_navigation)",
+  "parent_calibration": "Variant_A3 (temp=0.0, thinking_budget=1024) + Variant_B2 (fast Done. exit)",
+  "timestamp": "2026-11-17T20:02:00+05:30",
+  "status": "VALIDATED",
+  "baseline_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+  "variants": {
+    "C1": {
+      "name": "variant_C1_selective_graph",
+      "description": "Selective Graph Retrieval with 4-tier escalation (Lexical -> Semantic -> Relational -> Subgraph) and prohibition on unconditional graph chaining",
+      "archive_path": "experiments/experiment_C_graph/C1.zip",
+      "archive_bytes": 13334,
+      "sha256": "755a3458612077a94fff7560ef7505c87d4d88aa268f0a79e2910bab4b10ab9c",
+      "changes": [
+        "prompts/explorer.md: Added strict 4-tier routing protocol (Lexical Fast-Path, Semantic Search Fallback on 0 or >15 hits, Relational Context Expansion, Subgraph Isolation). Banned unconditional graph chaining.",
+        "prompts/system.md: Aligned Phase 2 LOCATE with 3-tier escalation; incorporated fast Done. exit."
+      ],
+      "tools_preserved": [
+        "read_file", "run_command", "edit_file", "write_file", "get_status", "submit_patch",
+        "get_code_neighbors", "search_similar_code", "get_code_subgraph"
+      ]
+    },
+    "C2": {
+      "name": "variant_C2_precision_patcher",
+      "description": "Precision Patching with anchor uniqueness enforcement, flexible whitespace matching, disambiguation via function header expansion, py_compile syntax gating, and git diff --stat verification",
+      "archive_path": "experiments/experiment_C_graph/C2.zip",
+      "archive_bytes": 13495,
+      "sha256": "3d2d03375d9d96c35fb10a41a3102de1797afda45899ad86d4175f5788188197",
+      "changes": [
+        "prompts/patcher.md: Added edit_file precision protocols (3-tier match awareness, anchor uniqueness, non-unique disambiguation via function header expansion, syntax compilation check py_compile, and git diff --stat verification). Banned repeated identical re-submissions.",
+        "prompts/system.md: Aligned Phase 4 PATCH and Phase 5 VALIDATE with precision patching protocols and fast Done. exit."
+      ],
+      "tools_preserved": [
+        "read_file", "run_command", "edit_file", "write_file", "get_status", "submit_patch",
+        "get_code_neighbors", "search_similar_code", "get_code_subgraph"
+      ]
+    },
+    "C3": {
+      "name": "variant_C3_combined",
+      "description": "Combined Candidate synthesizing C1 Selective Graph Retrieval and C2 Precision Patching upon calibrated Parent A3/B2",
+      "archive_path": "experiments/experiment_C_graph/C3.zip",
+      "archive_bytes": 13895,
+      "sha256": "e1552b691e99bb45aa9513cfec673ea6a307e03e591ad151473321eb0fb88977",
+      "changes": [
+        "prompts/explorer.md: C1 Selective Graph Retrieval",
+        "prompts/patcher.md: C2 Precision Patching & Syntax Gating",
+        "prompts/system.md: Unified 5-phase trajectory with selective location, precision patching, syntax verification, and fast Done. exit"
+      ],
+      "tools_preserved": [
+        "read_file", "run_command", "edit_file", "write_file", "get_status", "submit_patch",
+        "get_code_neighbors", "search_similar_code", "get_code_subgraph"
+      ]
+    }
+  },
+  "mock_benchmarks": {
+    "c1_tool_calls_unconstrained": 14,
+    "c1_tool_calls_selective": 8,
+    "c1_call_reduction_pct": 42.9,
+    "c1_prefill_chars_unconstrained": 51400,
+    "c1_prefill_chars_selective": 5370,
+    "c1_prefill_reduction_pct": 89.6,
+    "c1_time_saved_per_task_sec": 51.0,
+    "c2_exact_match_pass": true,
+    "c2_flexible_ws_match_pass": true,
+    "c2_multi_match_protection": true,
+    "c2_naive_script_corruption_prevented": true,
+    "c2_syntax_gate_active": true
+  }
+}

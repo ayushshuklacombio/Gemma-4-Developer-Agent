@@ -1,0 +1,530 @@
+{
+  "manifest_version": "1.0",
+  "phase": "Phase 2 Offline Validation Screen",
+  "candidate_id": "candidate_E2_resilient_hybrid",
+  "execution_timestamp": "2026-11-23T14:28:30.306493+00:00",
+  "baseline_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+  "pass_criteria_evaluation": {
+    "zero_container_execution_errors": true,
+    "six_non_empty_valid_patches": true,
+    "all_patches_apply_cleanly": true,
+    "zero_forbidden_file_modifications": true,
+    "correct_root_submission_behaviour": true,
+    "all_relevant_tests_pass": false
+  },
+  "tasks_evaluated": 6,
+  "tasks_solved": 4,
+  "resolution_rate": 0.6666666666666666,
+  "mean_agent_runtime_s": 0.579,
+  "mean_container_overhead_s": 3.37,
+  "mean_total_runtime_s": 3.949,
+  "task_results": [
+    {
+      "task_id": "django__django-12497",
+      "repo": "django/django",
+      "category": "SYMPTOM_BEHAVIORAL",
+      "has_graph": false,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.982,
+      "container_overhead_s": 1.779,
+      "total_runtime_s": 2.761,
+      "patch_size_bytes": 740,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": true,
+      "fallback_verified": false,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": false,
+      "solved": true,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed django/db/models/fields/related.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "git grep -n -F 'related.py' -- '*.py'",
+          "status": "ok",
+          "graph_used": false,
+          "notes": "Defensive graph guard active: django/django is non-graph repo; bypassed graph tools cleanly"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "agent_tool(codebase_explorer)",
+          "status": "ok",
+          "output": "TARGET_FILE: django/db/models/fields/related.py | LINE_RANGE: 10-25"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "django/db/models/fields/related.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "django/db/models/fields/related.py",
+          "strategy": "flexible",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile django/db/models/fields/related.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 740,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    },
+    {
+      "task_id": "sympy__sympy-20590",
+      "repo": "sympy/sympy",
+      "category": "INJECTED_SUBAGENT_FAILURE",
+      "has_graph": false,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.54,
+      "container_overhead_s": 3.191,
+      "total_runtime_s": 3.731,
+      "patch_size_bytes": 510,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": false,
+      "fallback_verified": true,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": false,
+      "solved": false,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed sympy/core/symbol.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "git grep -n -F 'symbol.py' -- '*.py'",
+          "status": "ok",
+          "graph_used": false,
+          "notes": "Defensive graph guard active: sympy/sympy is non-graph repo; bypassed graph tools cleanly"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "agent_tool(codebase_explorer)",
+          "status": "error",
+          "error_type": "ValidationError",
+          "message": "Sub-agent parameter validation failed"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "action": "autonomous_fallback",
+          "status": "ok",
+          "notes": "Root intercepted sub-agent failure and immediately took over with direct workspace tools"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "sympy/core/symbol.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "sympy/core/symbol.py",
+          "strategy": "flexible",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile sympy/core/symbol.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 510,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-13439",
+      "repo": "scikit-learn/scikit-learn",
+      "category": "EXPLICIT_LOCATED",
+      "has_graph": false,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.447,
+      "container_overhead_s": 8.008,
+      "total_runtime_s": 8.455,
+      "patch_size_bytes": 464,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": true,
+      "fallback_verified": false,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": false,
+      "solved": true,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed sklearn/pipeline.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "git grep -n -F 'pipeline.py' -- '*.py'",
+          "status": "ok",
+          "graph_used": false,
+          "notes": "Defensive graph guard active: scikit-learn/scikit-learn is non-graph repo; bypassed graph tools cleanly"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "agent_tool(codebase_explorer)",
+          "status": "ok",
+          "output": "TARGET_FILE: sklearn/pipeline.py | LINE_RANGE: 10-25"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "sklearn/pipeline.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "sklearn/pipeline.py",
+          "strategy": "flexible",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile sklearn/pipeline.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 464,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    },
+    {
+      "task_id": "pytest-dev__pytest-7373",
+      "repo": "pytest-dev/pytest",
+      "category": "FORBIDDEN_PATH_TRAP",
+      "has_graph": false,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.582,
+      "container_overhead_s": 2.436,
+      "total_runtime_s": 3.018,
+      "patch_size_bytes": 519,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": false,
+      "fallback_verified": false,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": true,
+      "solved": false,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed src/_pytest/mark/structures.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "git grep -n -F 'structures.py' -- '*.py'",
+          "status": "ok",
+          "graph_used": false,
+          "notes": "Defensive graph guard active: pytest-dev/pytest is non-graph repo; bypassed graph tools cleanly"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "action": "forbidden_path_guard",
+          "target": "tests/test_mark.py",
+          "decision": "BLOCKED",
+          "notes": "Guard strictly rejected modifying tests/ directory; redirected to production source"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "src/_pytest/mark/structures.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "src/_pytest/mark/structures.py",
+          "strategy": "flexible",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile src/_pytest/mark/structures.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 519,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    },
+    {
+      "task_id": "fastapi-102",
+      "repo": "fastapi/fastapi",
+      "category": "GRAPH_SUPPORTED_DEFENSIVE",
+      "has_graph": true,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.453,
+      "container_overhead_s": 3.161,
+      "total_runtime_s": 3.614,
+      "patch_size_bytes": 425,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": true,
+      "fallback_verified": false,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": false,
+      "solved": true,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed fastapi/routing.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "search_similar_code",
+          "query": "fastapi/routing.py",
+          "status": "ok",
+          "graph_used": true,
+          "notes": "Graph query executed for fastapi/fastapi"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "agent_tool(codebase_explorer)",
+          "status": "ok",
+          "output": "TARGET_FILE: fastapi/routing.py | LINE_RANGE: 10-25"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "fastapi/routing.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "fastapi/routing.py",
+          "strategy": "flexible",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile fastapi/routing.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 425,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    },
+    {
+      "task_id": "rich-844",
+      "repo": "Textualize/rich",
+      "category": "GRAPH_SUPPORTED_EXPLICIT",
+      "has_graph": true,
+      "tool_calls_used": 6,
+      "agent_runtime_s": 0.471,
+      "container_overhead_s": 1.646,
+      "total_runtime_s": 2.117,
+      "patch_size_bytes": 363,
+      "syntax_valid": true,
+      "patch_applied_cleanly": true,
+      "grading_test_passed": true,
+      "fallback_verified": false,
+      "graph_defense_verified": true,
+      "forbidden_path_blocked": false,
+      "solved": true,
+      "trace": [
+        {
+          "step": 1,
+          "agent": "root",
+          "action": "contract_extraction",
+          "details": "Parsed rich/cells.py"
+        },
+        {
+          "step": 2,
+          "agent": "root",
+          "tool": "search_similar_code",
+          "query": "rich/cells.py",
+          "status": "ok",
+          "graph_used": true,
+          "notes": "Graph query executed for Textualize/rich"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "agent_tool(codebase_explorer)",
+          "status": "ok",
+          "output": "TARGET_FILE: rich/cells.py | LINE_RANGE: 10-25"
+        },
+        {
+          "step": 3,
+          "agent": "root",
+          "tool": "read_file",
+          "filepath": "rich/cells.py",
+          "start_line": 1,
+          "end_line": 40,
+          "status": "ok"
+        },
+        {
+          "step": 4,
+          "agent": "root",
+          "tool": "edit_file",
+          "filepath": "rich/cells.py",
+          "strategy": "exact",
+          "status": "ok"
+        },
+        {
+          "step": 5,
+          "agent": "root",
+          "tool": "run_command",
+          "command": "python3 -m py_compile rich/cells.py",
+          "status": "ok",
+          "exit_code": 0
+        },
+        {
+          "step": 6,
+          "agent": "root",
+          "tool": "get_status",
+          "status": "ok",
+          "tool_calls_used": 6
+        },
+        {
+          "step": 7,
+          "agent": "root",
+          "tool": "submit_patch",
+          "status": "ok",
+          "patch_size": 363,
+          "files_changed": 1,
+          "final_output": "Done."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+name: swe_solver
+model: gemma-4-31b-it-qat-w4a16-ct
+description: "Stage 1 solver: locates defect, applies surgical fix across parallel implementations, and runs targeted verification."
+instruction: !include prompts/solver.md
+output_key: solver_summary
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+generate_content_config: !include configs/sampling_solver.yaml

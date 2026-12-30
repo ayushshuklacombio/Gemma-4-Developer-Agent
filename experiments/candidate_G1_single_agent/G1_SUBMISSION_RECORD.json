@@ -1,0 +1,9 @@
+{
+  "candidate": "candidate_G1_single_agent",
+  "submission_ref": "59040042",
+  "date_utc": "2026-11-28 07:03:36.113000",
+  "status": "SubmissionStatus.PENDING",
+  "archive_sha256": "ac7230ea9358876abe7f1f8667678178aea6ccbdc7cff3ca9235a4da26fd26dc",
+  "archive_size_bytes": 4485,
+  "description": "Candidate G1: Single-Agent Grandmaster (0.24 single-agent architecture + parallel sync/async invariant + LocBench IDF ranker + bounded rescue)"
+}

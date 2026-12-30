@@ -1,0 +1,7 @@
+P18 uses the V24 repository-tools agent by Luis Specian (MIT).
+Upstream: https://github.com/lspecian/gemma4-moving-failures
+Source archive revision: 40cc8d4bf39d7e0955872fe171747d0bf3e31
+Agent family for E073 and E075: f454655.
+P18 preserves the executable P16 agent, prompts, sampling and limits.
+Research comments and docstrings were stripped of benchmark identifiers.
+The CPU baseline audit lives in the launcher outside the submission.

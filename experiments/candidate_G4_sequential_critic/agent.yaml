@@ -1,0 +1,6 @@
+agent_class: SequentialAgent
+name: swe_two_stage_pipeline
+description: "Two-stage single-model pipeline: creative exploration/patching (temp=0.2) followed by deterministic greedy audit/rescue/submission (temp=0.0)."
+sub_agents:
+  - config_path: sub_agents/swe_solver.yaml
+  - config_path: sub_agents/patch_auditor.yaml

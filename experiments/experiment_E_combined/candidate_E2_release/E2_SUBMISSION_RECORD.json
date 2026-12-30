@@ -1,0 +1,13 @@
+{
+  "submission_ref": "58788837",
+  "date_utc": "2026-11-23 17:22:45.980000",
+  "timestamp_iso": "2026-11-23T17:22:54.656201+00:00",
+  "competition": "gemma-4-developer-agent",
+  "submitted_filename": "submission.zip",
+  "source_archive": "experiments\\experiment_E_combined\\candidate_E2_release\\E2.zip",
+  "archive_size_bytes": 13497,
+  "archive_sha256": "0d57797e579756dfc28e7246991f9ffc3836ae6992157a87a14a85b12057e1a6",
+  "description": "Candidate E2: Resilient Hybrid (Lead Architect root autonomy, advisory copilots, defensive graph bypass, zero container script dependencies, greedy temp=0.0, 1024 thinking budget)",
+  "status": "SubmissionStatus.PENDING",
+  "public_score": ""
+}

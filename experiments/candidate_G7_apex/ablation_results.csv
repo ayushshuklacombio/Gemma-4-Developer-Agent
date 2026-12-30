@@ -1,0 +1,5 @@
+candidate,state_preserved,caught_missed_ahttpx,caught_missed_v1,false_positive_on_shared,runtime_ms
+V24_baseline,True,False,False,False,22188.5
+G7_full,True,True,True,False,16583.5
+G7_without_AST_guard,True,False,False,False,13711.5
+G7_without_SQLite_memory,False,True,True,False,16654.0

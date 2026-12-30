@@ -1,0 +1,234 @@
+{
+  "manifest_version": "1.0",
+  "candidate_id": "candidate_E2_resilient_hybrid",
+  "generation_timestamp": "2026-11-23T13:50:20.752535+00:00",
+  "parent_baseline": {
+    "archive": "backup_022_baseline/submission_022.zip",
+    "expected_sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+    "verification_status": "PASS"
+  },
+  "overall_validation_status": "PASS",
+  "static_validation_results": {
+    "baseline_hash_check": {
+      "status": "PASS",
+      "sha256": "5de600fcad28892028295fcbca68e365049ba988d541ddc0665b683d046201a2",
+      "verified": true
+    },
+    "yaml_validation": {
+      "status": "PASS",
+      "details": {
+        "agent.yaml": {
+          "status": "PASS",
+          "includes_verified": [
+            "prompts/system.md",
+            "configs/sampling.yaml"
+          ]
+        },
+        "eval_config.yaml": {
+          "status": "PASS",
+          "includes_verified": []
+        },
+        "sampling.yaml": {
+          "status": "PASS",
+          "includes_verified": []
+        },
+        "configs\\sampling.yaml": {
+          "status": "PASS",
+          "includes_verified": []
+        },
+        "sub_agents\\code_explorer.yaml": {
+          "status": "PASS",
+          "includes_verified": [
+            "prompts/explorer.md",
+            "configs/sampling.yaml"
+          ]
+        },
+        "sub_agents\\precision_patcher.yaml": {
+          "status": "PASS",
+          "includes_verified": [
+            "prompts/patcher.md",
+            "configs/sampling.yaml"
+          ]
+        }
+      }
+    },
+    "agent_declaration": {
+      "status": "PASS",
+      "name": "lead_planner_architect",
+      "model": "gemma-4-31b-it-qat-w4a16-ct"
+    },
+    "tool_bindings": {
+      "status": "PASS",
+      "direct_tools": [
+        "run_command",
+        "read_file",
+        "edit_file",
+        "write_file",
+        "get_status",
+        "submit_patch",
+        "get_code_neighbors",
+        "search_similar_code",
+        "get_code_subgraph"
+      ],
+      "missing_essential": [],
+      "invalid_direct": [],
+      "agent_tools_count": 2
+    },
+    "root_autonomy": {
+      "status": "PASS",
+      "has_read_file": true,
+      "has_edit_file": true,
+      "has_write_file": true,
+      "has_run_command": true,
+      "has_get_status": true,
+      "has_submit_patch": true
+    },
+    "graph_defense": {
+      "status": "PASS",
+      "defensive_guard_present": true
+    },
+    "skills_path_isolation": {
+      "status": "PASS",
+      "unverified_references": {}
+    },
+    "forbidden_path_guards": {
+      "status": "PASS",
+      "checked_terms": [
+        "tests/",
+        "conftest.py",
+        "pytest.ini",
+        "pyproject.toml",
+        "setup.cfg",
+        "tox.ini"
+      ]
+    },
+    "guarded_write_file": {
+      "status": "PASS",
+      "write_file_guarded": true
+    },
+    "sampling_validation": {
+      "status": "PASS",
+      "temperature": 0.0,
+      "thinking_budget": 1024,
+      "include_thoughts": true
+    },
+    "eval_config_validation": {
+      "status": "PASS",
+      "max_tool_calls": 28,
+      "timeout_seconds": 240,
+      "max_time_minutes": 8,
+      "max_turns": 80
+    }
+  },
+  "sampling_config": {
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "max_output_tokens": 8192,
+    "thinking_config": {
+      "thinking_budget": 1024,
+      "include_thoughts": true
+    }
+  },
+  "evaluation_config": {
+    "timeout_seconds": 240,
+    "max_tool_calls": 28,
+    "max_time_minutes": 8,
+    "max_turns": 80
+  },
+  "tool_binding_inventory": {
+    "root_direct_tools": [
+      "run_command",
+      "read_file",
+      "edit_file",
+      "write_file",
+      "get_status",
+      "submit_patch",
+      "get_code_neighbors",
+      "search_similar_code",
+      "get_code_subgraph"
+    ],
+    "advisory_sub_agents": [
+      "sub_agents/code_explorer.yaml",
+      "sub_agents/precision_patcher.yaml"
+    ]
+  },
+  "unresolved_compatibility_issues": [],
+  "files_count": 15,
+  "files": [
+    {
+      "path": "E2_ARCHITECTURE.md",
+      "size_bytes": 9199,
+      "sha256": "e9e58d2719eb3a0dd6ec4cc049f39ac8983b87212b473c11f789fad292c89ac4"
+    },
+    {
+      "path": "E2_CHANGELOG.md",
+      "size_bytes": 5200,
+      "sha256": "f98f3a941caeb32935e9322bdeb35cf4d178d893c82adcaa79e76d231833e827"
+    },
+    {
+      "path": "agent.yaml",
+      "size_bytes": 558,
+      "sha256": "fcb2be897aaf319f9de7d5c995feff48cf6c4e84ec6a18fd7a1e6939af486b57"
+    },
+    {
+      "path": "eval_config.yaml",
+      "size_bytes": 94,
+      "sha256": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531"
+    },
+    {
+      "path": "sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "path": "validate_candidate_e2.py",
+      "size_bytes": 12173,
+      "sha256": "7e63e85c413174bb040ba3b526cd35035c28929c956cb180c194c2d6ed860d7d"
+    },
+    {
+      "path": "configs/sampling.yaml",
+      "size_bytes": 119,
+      "sha256": "23ab53ea50942aa30e5d577669acbdf5c4794d0c2029e51efbb4218b3a87c000"
+    },
+    {
+      "path": "prompts/explorer.md",
+      "size_bytes": 2082,
+      "sha256": "9c2137ef3ad9ba7492fb69cd83916af9ac8edc9d569e66e5c6f06bc1f0606e72"
+    },
+    {
+      "path": "prompts/patcher.md",
+      "size_bytes": 2225,
+      "sha256": "ab789aa43dbd2f40d30477b709c9dde2deda017c8dfcb93402e9d0e435080ead"
+    },
+    {
+      "path": "prompts/system.md",
+      "size_bytes": 6628,
+      "sha256": "76d6f923761e986a545268a1db359ce488238cefedfbd44669183177d7bd1e7d"
+    },
+    {
+      "path": "skills/repo_navigation/SKILL.md",
+      "size_bytes": 1026,
+      "sha256": "ae173596ab01fe869ecef31b7b0843123887859599f6f23ad2b8cfc246edd89c"
+    },
+    {
+      "path": "skills/repo_navigation/scripts/fast_ast_grep.py",
+      "size_bytes": 9249,
+      "sha256": "7dc0278e366e4e2bcd81b5668a48b85344816651536ae183af7cbbc66743caaf"
+    },
+    {
+      "path": "skills/repo_navigation/scripts/sandbox_test_runner.py",
+      "size_bytes": 6732,
+      "sha256": "5c1e7267dcf67be5a0f89e3207917231ea71cdb09de2b42ef66a25e836609309"
+    },
+    {
+      "path": "sub_agents/code_explorer.yaml",
+      "size_bytes": 493,
+      "sha256": "bbd5f221c60ad543118581229e7bb83b4e526f226f6ed842e228ec010b9af032"
+    },
+    {
+      "path": "sub_agents/precision_patcher.yaml",
+      "size_bytes": 430,
+      "sha256": "64bbb306abb50c462ccd8a3b651dbd436a73481de562756fa7ad3c002330838d"
+    }
+  ]
+}

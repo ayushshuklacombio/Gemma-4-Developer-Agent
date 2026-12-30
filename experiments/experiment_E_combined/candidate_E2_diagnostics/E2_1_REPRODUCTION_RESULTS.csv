@@ -1,0 +1,7 @@
+task_id,repo,original_phase2_status,reproduced_unisolated_status,reproduced_hermetic_isolated_status,patch_security_status,git_apply_no_unsafe_paths,failure_classification,root_cause_summary
+django__django-12497,django/django,SOLVED,PASS,PASS,SECURE,CLEAN,NONE (SOLVED),Task fully resolved; self-referential hint logic correctly patched in related.py.
+sympy__sympy-20590,sympy/sympy,UNRESOLVED,FAIL (AttributeError),PASS (Exit Code 0),SECURE,CLEAN,ENVIRONMENT FAILURE / HARNESS FAILURE,"Host Anaconda sympy package shadowed test workspace. In hermetic container with sys.path isolation, original E2 patch passes 100%."
+scikit-learn__scikit-learn-13439,scikit-learn/scikit-learn,SOLVED,PASS,PASS,SECURE,CLEAN,NONE (SOLVED),Task fully resolved; Pipeline.__len__ implemented cleanly.
+pytest-dev__pytest-7373,pytest-dev/pytest,UNRESOLVED,FAIL (AttributeError),PASS (Exit Code 0),SECURE,CLEAN,ENVIRONMENT FAILURE / HARNESS FAILURE,"Host Anaconda _pytest package shadowed local src/_pytest. In hermetic container with sys.path isolation, original E2 patch passes 100%."
+fastapi-102,fastapi/fastapi,SOLVED,PASS,PASS,SECURE,CLEAN,NONE (SOLVED),Task fully resolved; APIRouter circular inclusion assertion correctly added.
+rich-844,Textualize/rich,SOLVED,PASS,PASS,SECURE,CLEAN,NONE (SOLVED),Task fully resolved; cell_len control code filtering correctly implemented.
